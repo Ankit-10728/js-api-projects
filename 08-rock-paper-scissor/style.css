@@ -1,0 +1,123 @@
+* {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+
+html,
+body {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(253, 254, 254, 0.932);
+
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.848);
+    width: 60%;
+    height: auto;
+    padding: 50px;
+    max-width: 500px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 9px;
+    cursor: default;
+}
+
+.result {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: rgb(122, 40, 200);
+    margin-bottom: 30px;
+}
+
+.container .output {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.userOutput img {
+    width: 6rem;
+    height: auto;
+    transform: rotate(90deg);
+}
+
+.cpuOutput img {
+    width: 6rem;
+    height: auto;
+    transform: rotate(450deg)scaleY(-1);
+
+}
+
+.options {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.options img {
+    width: 3rem;
+    height: auto;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.option-img.active img {
+    opacity: 1;
+}
+
+
+.option-img {
+    text-align: center;
+    display: flex;
+    margin-top: 10px;
+    flex-direction: column;
+    color: rgb(122, 40, 200);
+    font-weight: 800;
+}
+
+
+.options img:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.option-img.active {
+    opacity: 1;
+}
+
+@keyframes swingUp {
+
+
+    50% {
+        transform: rotate(10deg);
+        /* rotate up */
+    }
+}
+
+@keyframes swingDown {
+
+
+    50% {
+        transform: rotate(-10deg);
+        /* rotate up */
+    }
+}
+
+.loadinguser {
+    transform-origin: left;
+    animation: swingUp 0.5s ease infinite;
+
+}
+
+.loadingcpu {
+    transform-origin: right;
+    animation: swingDown 0.5s ease infinite;
+}

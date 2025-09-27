@@ -1,0 +1,428 @@
+:root {
+    --text-color: #d9e0f2;
+    --subheading-color: #97a7ca;
+    --placeholder-color: #c3cdde;
+    --primary-color: #101623;
+    --secondary-color: #283045;
+    --secondary-hover-color: #333e58;
+    --scrollbar-color: #626a7f;
+    --send-color: rgb(36, 119, 243);
+}
+
+* {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.light {
+    --text-color: #090c13;
+    --subheading-color: #7b8cae;
+    --placeholder-color: #606982;
+    --primary-color: #f3f7ff;
+    --secondary-color: #dce6f9;
+    --secondary-hover-color: #d2ddf2;
+    --scrollbar-color: #a2aac2;
+    --send-color: rgba(101, 156, 239, 0.882);
+}
+
+body {
+    color: var(--text-color);
+    background: var(--primary-color);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scrollbar-width: none;
+    /* height: 100vh; */
+}
+
+.container {
+    width: 100%;
+    position: relative;
+    scrollbar-width: none;
+}
+
+.container :where(.header-wrapper, .prompt-section, .outside, .chat) {
+    max-width: 930px;
+    width: 100%;
+    padding: 0.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    margin: auto;
+    scrollbar-width: none;
+}
+
+.header-wrapper {
+    display: none;
+}
+
+.header-wrapper .top {
+    margin: 1rem;
+    margin-left: 0;
+    margin-bottom: 3rem;
+
+}
+
+.header-wrapper .top .greetings {
+    font-size: 3.5rem;
+    width: fit-content;
+    font-weight: 700;
+    position: relative;
+    background: linear-gradient(to right, #1d7efd, #8f6fff);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.header-wrapper .top .greet-2 {
+    font-size: 2.5rem;
+    font-weight: 670;
+    color: var(--subheading-color);
+}
+
+.suggestions {
+    list-style: none;
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    gap: 1.2rem;
+    scrollbar-width: none;
+}
+
+.suggestions li {
+    padding: 1rem 1rem;
+    width: 200px;
+    flex-shrink: 0;
+    background-color: var(--secondary-color);
+    border-radius: 1rem;
+    color: var(--placeholder-color);
+}
+
+.suggestions li div {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    margin-top: 1rem;
+}
+
+.suggestions li div span {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message:nth-of-type(1) span {
+    color: #60a5ff;
+}
+
+.message:nth-of-type(2) span {
+    color: #7d5bf6;
+}
+
+.message:nth-of-type(3) span {
+    color: #d18881;
+}
+
+.message:nth-of-type(4) span {
+    color: #2ab990;
+}
+
+.chat {
+    padding: 2rem;
+    color: var(--text-color);
+    height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.chat.dismiss {
+    height: 0;
+    display: none;
+}
+
+.chat .mssg {
+    height: auto;
+    word-wrap: break-word;
+    width: fit-content;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.chat .bot-wrap {
+    display: flex;
+}
+
+.bot-wrap .image-gemini {
+    min-width: 35px;
+    max-width: 50px;
+    width: 7%;
+    height: 7%;
+    padding: 7px;
+    border-radius: 50%;
+    transform: translateY(11px);
+    background-color: var(--secondary-hover-color);
+}
+
+.bot-wrap .image-gemini.loading {
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.chat .user {
+    margin-left: auto;
+    background-color: var(--secondary-color);
+    border-radius: 25px 25px 0 25px;
+}
+
+.bot {
+    position: relative;
+    padding-left: 3rem;
+}
+
+.chat .bot {
+    width: fit-content;
+    height: auto;
+    padding: 1rem;
+    word-wrap: break-word;
+    margin-right: auto;
+
+}
+
+.bot::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 40px;
+    height: 40px;
+}
+
+.prompt-section {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    /* border-radius: 1rem; */
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    background-color: var(--primary-color);
+}
+
+.prompt-section .first {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.prompt-section .first .prompt-form {
+    height: 50px;
+    background-color: var(--secondary-color);
+    border-radius: 5rem;
+    position: relative;
+    display: flex;
+    min-width: 0;
+}
+
+.prompt-section .first .prompt-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 100%;
+    border: none;
+    border-radius: 5rem;
+    outline: none;
+    padding: 0 1.5rem;
+    background-color: transparent;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.outside {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.prompt-section button {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: none;
+    border-radius: 5rem;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.prompt-section .prompt-form .file-wrapper .close {
+    color: red;
+}
+
+.prompt-section .prompt-form .file-wrapper .file {
+    color: rgb(0, 132, 255);
+}
+
+
+.prompt-section .prompt-form .file-wrapper {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.prompt-section .prompt-form .file-wrapper img,
+.prompt-section .prompt-form .file-wrapper button {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.prompt-section .prompt-form .file-wrapper.img-attached .image-file {
+    display: block;
+}
+
+.prompt-section .prompt-form .file-wrapper .attach {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transform: none;
+    top: auto;
+    left: auto;
+}
+
+.prompt-section .prompt-form .file-wrapper.file-attached .attach {
+    display: none;
+}
+
+.prompt-section .prompt-form .file-wrapper.file-attached .file {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.prompt-section .prompt-form .file-wrapper.file-attached .close {
+    display: none;
+    z-index: 100;
+}
+
+.prompt-section .prompt-form .file-wrapper.file-attached:hover .close {
+    display: block;
+
+}
+
+.prompt-section .prompt-form .file-wrapper.image-attached .attach {
+    display: none;
+}
+
+.prompt-section .prompt-form .file-wrapper.image-attached {
+    scale: 1.2;
+}
+
+.prompt-section .prompt-form .file-wrapper.image-attached .image-file {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: none;
+    border-radius: inherit;
+    margin-right: 10px;
+}
+
+.prompt-section .prompt-form .file-wrapper.image-attached .close {
+    display: none;
+}
+
+.prompt-section .prompt-form .file-wrapper.image-attached:hover .close {
+    display: inline-flex;
+}
+
+
+.send .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.prompt-section button.send {
+    display: none;
+    margin-left: 10px;
+}
+
+.prompt-form input:focus~.send {
+    display: block;
+    background-color: var(--send-color);
+    scale: 1;
+}
+
+.prompt-section button:hover {
+    background-color: var(--secondary-hover-color);
+}
+
+.bottom {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 300;
+}
+
+
+.chat-image {
+    max-width: 350px;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+
+
+
+.header-wrapper .top .greetings {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.header-wrapper .top .greet-2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.suggestions li {
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    width: clamp(150px, 30vw, 200px);
+}
+
+.chat {
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.chat .mssg {
+    padding: clamp(0.5rem, 2vw, 1rem);
+    margin-bottom: clamp(0.5rem, 2vw, 1rem);
+}

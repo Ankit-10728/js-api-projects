@@ -1,0 +1,216 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#2196f3, #e91e63);
+    overflow: hidden;
+    position: relative;
+}
+
+.bubbles {
+    width: 100%;
+    height: 100%;
+    bottom: 100px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: end;
+    overflow: hidden;
+
+}
+
+.bubbles .box {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.11);
+    animation: move 10s linear infinite;
+    position: relative;
+    bottom: -100px;
+    overflow: hidden;
+}
+
+.box::before {
+    content: "";
+    width: 20%;
+    height: 150%;
+    background-color: rgba(255, 255, 255, 0.16);
+    position: absolute;
+    transform: rotate(45deg);
+    animation: side 5s linear infinite;
+    transform-origin: center;
+    transform: translate(-50%, -50%) rotate(45deg);
+    top: 50%;
+    left: 50%;
+}
+
+@keyframes side {
+    0% {
+        transform: translate(-100vw, -50%) rotate(45deg);
+    }
+
+    100% {
+        transform: translate(100vw, -50%) rotate(45deg);
+    }
+}
+
+@keyframes move {
+
+    0% {
+        transform: translateY(0vh);
+    }
+
+    100% {
+        transform: translateY(-110vh);
+    }
+
+}
+
+.box:nth-child(1) {
+    animation-delay: 3.9s;
+    scale: 1.5;
+    animation-duration: 19s;
+}
+
+.box:nth-child(2) {
+    animation-delay: 0.5s;
+    scale: 0.8;
+    animation-duration: 10s;
+}
+
+.box:nth-child(3) {
+    animation-delay: 2.5s;
+    scale: 1;
+    animation-duration: 18s;
+}
+
+.box:nth-child(4) {
+    animation-delay: 0s;
+    scale: 0.5;
+    animation-duration: 15s;
+}
+
+.box:nth-child(5) {
+    animation-delay: 6.5s;
+    scale: 0.6;
+    animation-duration: 13s;
+}
+
+.box:nth-child(6) {
+    animation-delay: 2s;
+    scale: 1.6;
+    animation-duration: 20s
+}
+
+.box:nth-child(7) {
+    animation-delay: 5s;
+
+    animation-duration: 18s;
+}
+
+
+.box:nth-child(1)::before {
+    animation-delay: 3.9s;
+
+    animation-duration: 16s;
+}
+
+.box:nth-child(2)::before {
+    animation-delay: 0.5s;
+    animation-duration: 18s;
+}
+
+.box:nth-child(3)::before {
+    animation-delay: 2.5s;
+    animation-duration: 15s;
+}
+
+.box:nth-child(4)::before {
+    animation-delay: 0s;
+    animation-duration: 10s;
+}
+
+.box:nth-child(5)::before {
+    animation-delay: 6.5s;
+    animation-duration: 10s;
+}
+
+.box:nth-child(6)::before {
+    animation-delay: 2s;
+    animation-duration: 11s;
+}
+
+.box:nth-child(7)::before {
+    animation-delay: 5s;
+
+    animation-duration: 18s;
+}
+
+body .calci {
+    z-index: 10000;
+    width: 300px;
+    height: 460px;
+    position: absolute;
+    background-color: rgba(240, 248, 255, 0.182);
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    margin: 1px;
+    border-radius: 8px;
+    box-shadow: 10px 10px 70px rgba(0, 0, 0, 0.2);
+}
+
+.calci .result {
+    width: 100%;
+    height: calc(100% - 300px);
+    background-color: rgba(255, 255, 255, 0.092);
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 400;
+    padding: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: end;
+    align-items: end;
+    padding-right: 10px;
+    box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.5s ease;
+}
+
+.calci .row {
+    display: flex;
+    justify-content: space-between;
+
+
+}
+
+.row .btn {
+    width: 54px;
+    height: 54px;
+    margin: 3px 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 500;
+    transition: all 0.8s ease;
+    cursor: pointer;
+}
+
+.row .btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}

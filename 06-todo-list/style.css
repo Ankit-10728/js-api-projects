@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 12px;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #d1f0f4
+}
+
+.conatiner {
+    height: auto;
+    background-color: white;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 450px;
+    padding: 20px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.input {
+    width: 100%;
+    position: relative;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.note-input {
+    width: 100%;
+    height: 4rem;
+    padding-left: 10px;
+    border-radius: 5px;
+    border: none;
+    border: 2px solid #c9c8c8;
+    transition: all 0.3s ease;
+    padding-right: 30px;
+}
+
+.note-input:focus {
+    border: 2px solid #a3a2a2;
+    outline: none;
+    box-shadow: none;
+}
+
+#note-sign {
+    position: absolute;
+    right: 10px;
+    font-size: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.output {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    overflow-y: auto;
+
+}
+
+.output-text {
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    background-color: #99989829;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    padding: 15px 15px;
+    border-radius: 5px;
+    align-items: center;
+    padding-right: 40px;
+    position: relative;
+}
+
+.output-text.removing {
+    opacity: 0;
+    transform: scaleY(0);
+}
+
+.output-text.show {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+.output-text:hover .bin {
+    color: gray;
+}
+
+.output-text label {
+    color: #292828;
+    line-height: 15px;
+    letter-spacing: 1px;
+    font-weight: 400;
+}
+
+.output-text input {
+    margin-right: 10px;
+    transform: scale(0.9);
+}
+
+/* .output-text input:checked+label {
+    text-decoration: line-through;
+    color: rgb(4, 166, 4);
+} */
+
+.check {
+    text-decoration: line-through;
+    color: rgb(4, 166, 4);
+}
+
+.bin {
+
+    position: absolute;
+    right: 10px;
+    font-size: 25px;
+    color: #99989829;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+
+
+.info-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 3rem;
+    margin-bottom: 5px;
+    margin-top: 20px;
+}
+
+.info-btn button {
+    border: none;
+    background-color: #3498DB;
+    color: white;
+    font-weight: 600;
+    padding: 0 10px;
+    border-radius: 5px;
+    height: 2.5rem;
+
+}
+
+.info {
+    color: #292828;
+    font-weight: 250;
+    line-height: 15px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.count {
+    font-weight: 500;
+    color: #292828;
+    line-height: 15px;
+    letter-spacing: 2px;
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Chat Bot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+<body>
+
+    <div class="container">
+        <section class="header-wrapper">
+
+            <div class="top">
+                <div class="greetings">
+                    Hello, There
+                </div>
+                <div class="greet-2">
+                    How can i help you today?
+                </div>
+            </div>
+
+
+            <ul class="suggestions">
+                <li class="message">
+                    <p>Design a home setup office work for under $500</p>
+                    <div class="wrap">
+                        <span class="material-symbols-outlined">
+                            draw
+                        </span>
+                    </div>
+                </li>
+                <li class="message">
+                    <p>How can i improve skills of my web development?</p>
+                    <div class="wrap"> <span class="material-symbols-outlined">lightbulb</span></div>
+                </li>
+                <li class="message">
+                    <p>Suggest more tools for debugging js efficiently.</p>
+                    <div class="wrap"><span class="material-symbols-outlined">
+                            ar_stickers
+                        </span></div>
+                </li>
+                <li class="message">
+                    <p>create a simple To-Do list using js, html and css.</p>
+                    <div class="wrap"><span class="material-symbols-outlined">
+                            explore
+                        </span></div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="chat dismiss">
+
+
+        </section>
+
+        <section class="prompt-section">
+            <div class="first">
+                <form action="#" class="prompt-form">
+                    <input type="text" required placeholder="Ask Gemini...">
+                    <div class="file-wrapper ">
+                        <input type="file" class="file-input" accept="image/* , .pdf , .txt , .csv" hidden>
+                        <img src="" alt="" class="image-file">
+                        <button type="button" class="attach btn"><span
+                                class="material-symbols-outlined">attach_file_add</span></button>
+                        <button type="button" class="close btn"><span
+                                class="material-symbols-outlined">close</span></button>
+                        <button type="button" class="file btn"><span
+                                class="material-symbols-outlined">description</span></button>
+                    </div>
+                    <button type="button" class="send btn"><span class="material-symbols-outlined">north</span></button>
+                </form>
+
+                <div class="outside">
+                    <button class="theme btn"><span class="material-symbols-outlined">sunny</span></button>
+                    <button class="delete btn"><span class="material-symbols-outlined">delete</span></button>
+                </div>
+            </div>
+            <section class="bottom">
+                Gemini could make mistakes. Please double check it.
+            </section>
+        </section>
+
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
